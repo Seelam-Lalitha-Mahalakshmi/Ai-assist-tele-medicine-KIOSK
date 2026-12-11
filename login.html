@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Login</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#4e54c8,#8f94fb);
+
+}
+
+.login-box{
+
+width:420px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.35);
+animation:slide 1s;
+
+}
+
+@keyframes slide{
+
+from{
+opacity:0;
+transform:translateY(-40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+h2{
+
+text-align:center;
+color:white;
+margin-bottom:30px;
+font-weight:bold;
+
+}
+
+.form-control{
+
+padding:12px;
+border-radius:12px;
+margin-bottom:20px;
+
+}
+
+.form-control:focus{
+
+box-shadow:0 0 10px cyan;
+
+}
+
+.btn-login{
+
+width:100%;
+padding:12px;
+border:none;
+border-radius:30px;
+font-size:20px;
+font-weight:bold;
+background:white;
+color:#4e54c8;
+transition:.4s;
+
+}
+
+.btn-login:hover{
+
+background:#ffe600;
+transform:scale(1.05);
+
+}
+
+.back{
+
+text-align:center;
+margin-top:20px;
+
+}
+
+.back a{
+
+color:white;
+text-decoration:none;
+font-weight:bold;
+
+}
+
+.back a:hover{
+
+color:yellow;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>
+
+<i class="fa-solid fa-user-shield"></i>
+
+Admin Login
+
+</h2>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+
+<div class="alert alert-danger">
+
+{{ messages[0] }}
+
+</div>
+
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<label class="text-white">
+
+Username
+
+</label>
+
+<input
+type="text"
+name="username"
+class="form-control"
+placeholder="Enter Username"
+required>
+
+<label class="text-white">
+
+Password
+
+</label>
+
+<input
+type="password"
+name="password"
+class="form-control"
+placeholder="Enter Password"
+required>
+
+<button class="btn-login">
+
+<i class="fa-solid fa-right-to-bracket"></i>
+
+Login
+
+</button>
+
+</form>
+
+<div class="back">
+
+<a href="/">
+
+<i class="fa-solid fa-house"></i>
+
+Back to Home
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

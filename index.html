@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assisted Telemedicine Kiosk</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f5f9ff;
+            overflow-x:hidden;
+        }
+
+        /* Navbar */
+
+        .navbar{
+            background:linear-gradient(90deg,#0d6efd,#3fa9ff);
+        }
+
+        .navbar-brand{
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .nav-link{
+            color:white !important;
+            margin-left:20px;
+            transition:.4s;
+        }
+
+        .nav-link:hover{
+            color:yellow !important;
+        }
+
+        /* Hero */
+
+        .hero{
+
+            background:linear-gradient(135deg,#0d6efd,#59c3ff);
+            color:white;
+            padding:100px 0;
+
+        }
+
+        .hero h1{
+
+            font-size:55px;
+            font-weight:bold;
+
+        }
+
+        .hero p{
+
+            font-size:20px;
+            margin-top:20px;
+
+        }
+
+        .hero img{
+
+            width:380px;
+            animation:float 3s ease-in-out infinite;
+
+        }
+
+        @keyframes float{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-20px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+
+        }
+
+        .btn-custom{
+
+            background:white;
+            color:#0d6efd;
+            font-weight:bold;
+            padding:12px 30px;
+            border-radius:30px;
+            transition:.4s;
+
+        }
+
+        .btn-custom:hover{
+
+            transform:scale(1.1);
+            background:#ffe600;
+
+        }
+
+        /* About */
+
+        .section-title{
+
+            text-align:center;
+            margin:70px 0;
+            font-weight:bold;
+
+        }
+
+        .card-box{
+
+            border:none;
+            border-radius:20px;
+            padding:25px;
+            transition:.4s;
+            box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+        }
+
+        .card-box:hover{
+
+            transform:translateY(-15px);
+
+        }
+
+        .card-box i{
+
+            font-size:55px;
+            margin-bottom:15px;
+
+        }
+
+        /* Services */
+
+        .services{
+
+            background:#eaf4ff;
+            padding:80px 0;
+
+        }
+
+        .service{
+
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            transition:.4s;
+            box-shadow:0 5px 20px rgba(0,0,0,.1);
+
+        }
+
+        .service i{
+
+            font-size:50px;
+            color:#0d6efd;
+            margin-bottom:20px;
+
+        }
+
+        .service:hover{
+
+            background:#0d6efd;
+            color:white;
+            transform:scale(1.05);
+
+        }
+
+        .service:hover i{
+
+            color:white;
+
+        }
+
+        /* Statistics */
+
+        .stats{
+
+            padding:80px 0;
+
+        }
+
+        .counter{
+
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 5px 20px rgba(0,0,0,.15);
+
+        }
+
+        .counter h2{
+
+            color:#0d6efd;
+            font-size:45px;
+
+        }
+
+        /* Footer */
+
+        footer{
+
+            margin-top:80px;
+            background:#0d6efd;
+            color:white;
+            text-align:center;
+            padding:20px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">
+<i class="fa-solid fa-heart-pulse"></i>
+AI Telemedicine
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+    <a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="/about">About</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="/register">Register</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="/predict">Prediction</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="/healthtips">Health Tips</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="/chatbot">AI Assistant</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="/login">Admin</a>
+</li>
+
+</ul>
+
+
+</div>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-md-6" data-aos="fade-right">
+
+<h1>AI Assisted Telemedicine Kiosk</h1>
+
+<p>
+
+Providing intelligent healthcare services for rural India using Artificial Intelligence and Machine Learning.
+
+</p>
+
+<a href="/register" class="btn btn-custom mt-3">
+
+Get Started
+
+</a>
+
+</div>
+
+<div class="col-md-6 text-center" data-aos="fade-left">
+
+<img src="https://cdn-icons-png.flaticon.com/512/2966/2966483.png">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="container">
+
+<h2 class="section-title">Project Features</h2>
+
+<div class="row">
+
+<div class="col-md-4 mb-4" data-aos="zoom-in">
+
+<div class="card-box text-center">
+
+<i class="fa-solid fa-robot text-primary"></i>
+
+<h4>AI Prediction</h4>
+
+<p>
+
+Predicts patient risk category using Machine Learning.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4" data-aos="zoom-in">
+
+<div class="card-box text-center">
+
+<i class="fa-solid fa-user-doctor text-success"></i>
+
+<h4>Doctor Support</h4>
+
+<p>
+
+Instant health recommendations based on vital signs.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4" data-aos="zoom-in">
+
+<div class="card-box text-center">
+
+<i class="fa-solid fa-hospital text-danger"></i>
+
+<h4>Emergency Alert</h4>
+
+<p>
+
+Detects high-risk patients for quick medical attention.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<section class="services">
+
+<div class="container">
+
+<h2 class="section-title">Services</h2>
+
+<div class="row">
+
+<div class="col-md-3 mb-4">
+
+<div class="service">
+
+<i class="fa-solid fa-heart-pulse"></i>
+
+<h5>Vital Monitoring</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+<div class="service">
+
+<i class="fa-solid fa-brain"></i>
+
+<h5>AI Diagnosis</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+<div class="service">
+
+<i class="fa-solid fa-file-medical"></i>
+
+<h5>Health Report</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+<div class="service">
+
+<i class="fa-solid fa-truck-medical"></i>
+
+<h5>Emergency</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-4 mb-4">
+
+<div class="counter">
+
+<h2>24×7</h2>
+
+<p>Healthcare Support</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="counter">
+
+<h2>AI</h2>
+
+<p>Risk Prediction</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="counter">
+
+<h2>100%</h2>
+
+<p>Digital Records</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h5>AI Assisted Telemedicine Kiosk for Rural India</h5>
+
+<p>Developed using Flask, Machine Learning, HTML, CSS, Bootstrap and SQLite.</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+    duration:1000
+});
+
+</script>
+
+</body>
+
+</html>
